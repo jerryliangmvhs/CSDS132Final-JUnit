@@ -256,5 +256,23 @@ public class GameLogicTest {
         //test piece blocking end
         assertFalse(g.hasThreeThree(testboard,1,1,5));
 
+        testboard = new int[][]{
+                {0, 0, 0, 0, 0, 0, 0},
+                {0, 2, 0, 0, 0, 2, 0},
+                {0, 0, 2, 0, 2, 0, 0},
+                {0, 1, 0, 2, 0, 0, 0},
+                {0, 0, 2, 0, 2, 0, 0},
+                {0, 2, 0, 0, 0, 2, 0},
+                {0, 0, 0, 0, 0, 0, 0},
+        };
+
+        //test zero
+        assertFalse(g.hasThreeThree(testboard,3,1,0));
+
+        //test one
+        assertFalse(g.hasThreeThree(testboard,3,1,1));
+
+        //test many
+        assertTrue(g.hasThreeThree(testboard,3,3,7));
     }
 }
