@@ -5,42 +5,104 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class GameLogicTest {
     private final GameLogic g = new GameLogic();
+    private int[][] testboard;
+
+    /*
+    testboard = new int[][]{
+        {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+        {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+        {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+        {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+        {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+        {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+        {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+        {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+        {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+        {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+    };
+
+     */
 
     @Test
     public void testNumberInLine() {
-        int[][] testboard = {
+        testboard = new int[][]{
+                {1, 0, 0, 0, 0, 0, 0, 0, 2, 2},
+                {0, 1, 0, 0, 0, 0, 0, 0, 0, 2},
+                {0, 0, 1, 0, 0, 0, 0, 0, 0, 2},
+                {0, 0, 0, 1, 0, 0, 0, 0, 0, 2},
+                {0, 0, 0, 0, 0, 0, 0, 0, 0, 2},
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+                {0, 0, 0, 0, 0, 0, 0, 0, 1, 0},
+                {0, 0, 2, 0, 0, 0, 0, 0, 1, 0},
+                {0, 2, 0, 0, 0, 0, 0, 0, 1, 0},
+                {2, 0, 0, 0, 0, 0, 0, 0, 1, 1}
+        };
+
+        //test zero
+        assertEquals(10,g.numberInLine(testboard,0,7,"south"));
+        //test one
+        assertEquals(1,g.numberInLine(testboard,0,8,"south"));
+        //test many
+        assertEquals(5,g.numberInLine(testboard,0,9,"south"));
+        //test corner
+        assertEquals(3,g.numberInLine(testboard,7,2,"southwest"));
+
+        testboard = new int[][]{
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+                {0, 0, 0, 0, 0, 1, 0, 0, 0, 0},
+                {0, 0, 0, 1, 0, 1, 0, 1, 0, 0},
+                {0, 0, 0, 0, 1, 1, 1, 0, 0, 0},
+                {0, 0, 1, 1, 1, 1, 1, 1, 1, 0},
+                {0, 0, 0, 0, 1, 1, 1, 0, 0, 0},
+                {0, 0, 0, 1, 0, 1, 0, 1, 0, 0},
+                {0, 0, 1, 0, 0, 1, 0, 0, 1, 0},
+                {0, 0, 0, 0, 0, 1, 0, 0, 0, 1},
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
         };
+
+        //test all 8 directions
+        assertEquals(4,g.numberInLine(testboard,4,5,"north"));
+        assertEquals(3,g.numberInLine(testboard,4,5,"northwest"));
+        assertEquals(4,g.numberInLine(testboard,4,5,"west"));
+        assertEquals(4,g.numberInLine(testboard,4,5,"southwest"));
+        assertEquals(5,g.numberInLine(testboard,4,5,"south"));
+        assertEquals(5,g.numberInLine(testboard,4,5,"southeast"));
+        assertEquals(4,g.numberInLine(testboard,4,5,"east"));
+        assertEquals(3,g.numberInLine(testboard,4,5,"northeast"));
     }
 
     @Test
     public void isOpen() {
-        int[][] testboard = {
+        testboard = new int[][]{
+                {0, 1, 2, 0, 2, 0, 0, 0, 0, 0},
+                {0, 0, 2, 0, 2, 0, 0, 0, 0, 0},
+                {0, 0, 2, 0, 2, 0, 0, 0, 0, 0},
+                {0, 0, 0, 0, 2, 0, 0, 0, 0, 0},
+                {0, 0, 0, 0, 1, 0, 0, 0, 0, 0},
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+                {0, 0, 1, 0, 0, 0, 0, 0, 0, 0},
+                {0, 1, 0, 0, 0, 0, 0, 0, 0, 0},
+                {1, 0, 0, 0, 0, 0, 0, 0, 0, 0}
         };
+
+        //test zero
+        assertFalse(g.isOpen(testboard,0,0,"south"));
+        //test one
+        assertTrue(g.isOpen(testboard,0,1,"south"));
+        //test many
+        assertTrue(g.isOpen(testboard,0,2,"south"));
+        //test many test edge
+        assertFalse(g.isOpen(testboard,2,2,"north"));
+        //test different piece blocking
+        assertFalse(g.isOpen(testboard,0,4,"south"));
+        //test corner
+        assertFalse(g.isOpen(testboard,7,2,"southwest"));
     }
 
     @Test
     public void testHasOverline() {
-        int[][] testboard = {
+        testboard = new int[][]{
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
