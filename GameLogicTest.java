@@ -210,16 +210,51 @@ public class GameLogicTest {
     @Test
     public void testThreeThree() {
         testboard = new int[][]{
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+                {0, 0, 0, 0, 0},
+                {0, 1, 1, 1, 0},
+                {0, 1, 0, 0, 0},
+                {0, 1, 0, 0, 0},
+                {0, 0, 0, 0, 0}
         };
+
+        //test first
+        assertTrue(g.hasThreeThree(testboard,1,1,5));
+
+        testboard = new int[][]{
+                {0, 0, 0, 0, 0},
+                {0, 0, 1, 0, 0},
+                {0, 1, 1, 1, 0},
+                {0, 0, 1, 0, 0},
+                {0, 0, 0, 0, 0}
+        };
+
+        //test middle
+        assertTrue(g.hasThreeThree(testboard,2,2,5));
+
+        testboard = new int[][]{
+                {0, 0, 0, 0, 0},
+                {0, 1, 1, 1, 0},
+                {0, 0, 0, 1, 0},
+                {0, 0, 0, 1, 0},
+                {0, 0, 0, 0, 0}
+        };
+
+        //test last
+        assertTrue(g.hasThreeThree(testboard,1,3,5));
+
+        testboard = new int[][]{
+                {0, 0, 0, 0, 0},
+                {0, 2, 2, 2, 0},
+                {0, 2, 0, 0, 1},
+                {0, 2, 0, 0, 1},
+                {0, 1, 1, 1, 1}
+        };
+
+        //test corner
+        assertFalse(g.hasThreeThree(testboard,4,4,5));
+
+        //test piece blocking end
+        assertFalse(g.hasThreeThree(testboard,1,1,5));
+
     }
 }
