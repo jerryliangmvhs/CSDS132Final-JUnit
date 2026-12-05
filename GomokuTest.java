@@ -44,6 +44,20 @@ public class GomokuTest {
     }
 
     @Test
+    public void testGetInternalPieces(){
+        int[][] testBoard = new int[][]{
+                {0, 0, 0, 0, 0},
+                {0, 0, 0, 0, 0},
+                {0, 0, 0, 0, 0},
+                {0, 0, 0, 0, 0},
+                {0, 0, 0, 0, 0},
+        };
+
+        g.setInternalPieces(testBoard);
+        assertEquals(testBoard, g.getIntegerBoard());
+    }
+
+    @Test
     public void testSetGameEnded(){
         g.setGameEnded(false);
         assertFalse(g.getGameEnded());
