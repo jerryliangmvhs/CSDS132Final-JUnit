@@ -109,21 +109,34 @@ public class GameLogicTest {
         testboard = new int[][]{
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+                {0, 0, 1, 0, 0, 0, 0, 0, 0, 0},
+                {0, 0, 0, 1, 0, 0, 0, 0, 0, 0},
+                {0, 0, 0, 0, 1, 2, 0, 0, 0, 0},
+                {0, 0, 2, 2, 2, 2, 2, 2, 2, 0},
+                {0, 0, 0, 2, 0, 0, 0, 0, 0, 0},
+                {0, 0, 2, 0, 0, 0, 0, 0, 0, 0},
+                {0, 2, 0, 0, 0, 0, 0, 0, 0, 0},
+                {2, 0, 0, 0, 0, 0, 0, 0, 0, 0}
         };
+
+        //test 0
+        assertTrue(g.hasOverline(testboard,2,2,0));
+        //test 1
+        assertTrue(g.hasOverline(testboard,4,4,1));
+        //test many; test first
+        assertTrue(g.hasOverline(testboard,5,2,6));
+        //test many; test middle
+        assertTrue(g.hasOverline(testboard,5,5,6));
+        //test many; test last
+        assertTrue(g.hasOverline(testboard,5,8,6));
+        //test corner
+        assertTrue(g.hasOverline(testboard,4,5,5));
     }
 
     @Test
     public void testExactConsecutiveTiles() {
         testboard = new int[][]{
-                {1, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+                {1, 2, 0, 0, 0, 0, 0, 0, 0, 0},
                 {0, 1, 0, 0, 0, 0, 0, 0, 0, 0},
                 {0, 0, 1, 0, 0, 0, 0, 0, 0, 0},
                 {0, 0, 0, 1, 0, 0, 0, 0, 0, 0},
@@ -132,8 +145,19 @@ public class GameLogicTest {
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+                {2, 2, 2, 2, 2, 2, 2, 0, 0, 0}
         };
+        //test 0
+        assertFalse(g.hasExactConsecutiveTiles(testboard,0,1,0));
+        //test 1
+        assertTrue(g.hasExactConsecutiveTiles(testboard,0,1,1));
+        //test many; test first
+        assertTrue(g.hasExactConsecutiveTiles(testboard,9,0,7));
+        //test many; test middle
+        assertTrue(g.hasExactConsecutiveTiles(testboard,9,3,7));
+        //test many; test last
+        assertTrue(g.hasExactConsecutiveTiles(testboard,9,6,7));
+        //test corner
         assertTrue(g.hasExactConsecutiveTiles(testboard,2,2,5));
     }
 
