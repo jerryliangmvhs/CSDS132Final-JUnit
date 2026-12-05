@@ -7,6 +7,11 @@ public class GameLogicTest {
     private final GameLogic g = new GameLogic();
     private int[][] testBoard;
 
+    @Test
+    public void testIsValidConfiguration(){
+
+    }
+
     /*
     testBoard = new int[][]{
         {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -298,4 +303,5 @@ public class GameLogicTest {
         //test many
         assertTrue(g.hasThreeThree(testBoard,3,3,7));
     }
+
 }
