@@ -163,23 +163,53 @@ public class GameLogicTest {
 
     @Test
     public void testFourFour() {
-        int[][] testboard = {
+        testboard = new int[][]{
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+                {0, 1, 1, 1, 1, 0, 0, 0, 0, 0},
+                {0, 1, 0, 1, 1, 0, 0, 0, 0, 0},
+                {0, 1, 0, 1, 1, 0, 0, 0, 0, 0},
+                {0, 1, 0, 1, 1, 0, 0, 0, 0, 0},
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
         };
+        //test first
+        assertTrue(g.hasFourFour(testboard,1,1,5));
+        //test middle
+        assertTrue(g.hasFourFour(testboard,1,3,5));
+        //test last
+        assertTrue(g.hasFourFour(testboard,1,4,5));
+
+        testboard = new int[][]{
+                {0, 0, 0, 0, 0, 0},
+                {0, 1, 0, 0, 0, 0},
+                {0, 0, 1, 0, 1, 0},
+                {0, 0, 0, 1, 0, 0},
+                {0, 0, 1, 0, 1, 0},
+                {0, 1, 0, 0, 0, 0},
+        };
+
+        //test diagonal
+        assertTrue(g.hasFourFour(testboard,3,3,5));
+
+        testboard = new int[][]{
+                {1, 0, 0, 0, 0, 2},
+                {0, 0, 0, 0, 0, 2},
+                {0, 0, 0, 0, 0, 2},
+                {0, 0, 0, 0, 0, 2},
+                {0, 0, 0, 0, 0, 2},
+                {2, 2, 2, 2, 2, 2},
+        };
+
+        //test zero
+        assertFalse(g.hasFourFour(testboard,0,0,0));
+        //test one
+        assertFalse(g.hasFourFour(testboard,0,0,1));
+        //test many
+        assertTrue(g.hasFourFour(testboard,5,5,7));
     }
 
     @Test
     public void testThreeThree() {
-        int[][] testboard = {
+        testboard = new int[][]{
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
