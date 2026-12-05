@@ -74,30 +74,34 @@ public class GameLogicTest {
     @Test
     public void isOpen() {
         testboard = new int[][]{
-                {0, 1, 2, 0, 2, 0, 0, 0, 0, 0},
-                {0, 0, 2, 0, 2, 0, 0, 0, 0, 0},
-                {0, 0, 2, 0, 2, 0, 0, 0, 0, 0},
+                {0, 1, 2, 0, 1, 0, 0, 0, 0, 1},
+                {0, 0, 2, 0, 2, 0, 0, 0, 1, 0},
+                {0, 0, 2, 0, 2, 0, 0, 1, 0, 0},
                 {0, 0, 0, 0, 2, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 1, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 1, 0, 0, 0, 0, 0, 0, 0},
+                {0, 0, 0, 0, 2, 2, 0, 0, 0, 0},
+                {0, 0, 0, 0, 0, 0, 2, 0, 0, 0},
+                {0, 0, 0, 0, 0, 0, 0, 2, 0, 0},
+                {0, 0, 1, 0, 0, 0, 0, 0, 1, 0},
                 {0, 1, 0, 0, 0, 0, 0, 0, 0, 0},
-                {1, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+                {1, 1, 1, 1, 1, 0, 0, 0, 0, 0}
         };
 
         //test zero
         assertFalse(g.isOpen(testboard,0,0,"south"));
-        //test one
+        //test west; test many
+        assertFalse(g.isOpen(testboard,9,4,"west"));
+        //test one; test south
         assertTrue(g.isOpen(testboard,0,1,"south"));
-        //test many
-        assertTrue(g.isOpen(testboard,0,2,"south"));
-        //test many test edge
+        //test board edge; test north
         assertFalse(g.isOpen(testboard,2,2,"north"));
-        //test different piece blocking
-        assertFalse(g.isOpen(testboard,0,4,"south"));
-        //test corner
+        //test different piece blocking; test southeast
+        assertFalse(g.isOpen(testboard,3,4,"southeast"));
+        //test corner; test southwest
         assertFalse(g.isOpen(testboard,7,2,"southwest"));
+        //test northeast
+        assertFalse(g.isOpen(testboard,2,7,"northeast"));
+        //test northwest
+        assertTrue(g.isOpen(testboard,6,7,"northwest"));
     }
 
     @Test
@@ -118,7 +122,7 @@ public class GameLogicTest {
 
     @Test
     public void testExactConsecutiveTiles() {
-        int[][] testboard = {
+        testboard = new int[][]{
                 {1, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                 {0, 1, 0, 0, 0, 0, 0, 0, 0, 0},
                 {0, 0, 1, 0, 0, 0, 0, 0, 0, 0},
