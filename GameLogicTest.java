@@ -253,8 +253,31 @@ public class GameLogicTest {
         //test corner
         assertFalse(g.hasThreeThree(testboard,4,4,5));
 
-        //test piece blocking end
+        //test one piece blocking end
         assertFalse(g.hasThreeThree(testboard,1,1,5));
+
+        testboard = new int[][]{
+                {0, 1, 0, 0, 0},
+                {1, 2, 2, 2, 1},
+                {0, 2, 0, 0, 0},
+                {0, 2, 0, 0, 0},
+                {0, 1, 0, 0, 0}
+        };
+
+        //test every end being blocked
+        assertFalse(g.hasThreeThree(testboard,1,1,5));
+
+        testboard = new int[][]{
+                {1, 0, 0, 0, 1},
+                {0, 2, 0, 2, 0},
+                {0, 0, 2, 0, 0},
+                {0, 2, 0, 2, 0},
+                {1, 0, 0, 0, 1}
+        };
+
+        //test every end being blocked & diagonal
+        assertFalse(g.hasThreeThree(testboard,2,2,5));
+
 
         testboard = new int[][]{
                 {0, 0, 0, 0, 0, 0, 0},
