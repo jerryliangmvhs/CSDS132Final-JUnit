@@ -101,7 +101,7 @@ public class GameLogicTest {
     }
 
     @Test
-    public void isOpen() {
+    public void testIsOpen() {
         testBoard = new int[][]{
                 {0, 1, 2, 0, 1, 0, 0, 0, 0, 1},
                 {0, 0, 2, 0, 2, 0, 0, 0, 1, 0},
@@ -117,20 +117,67 @@ public class GameLogicTest {
 
         //test zero
         assertFalse(g.isOpen(testBoard,0,0,"south"));
-        //test west; test many
-        assertFalse(g.isOpen(testBoard,9,4,"west"));
-        //test one; test south
+        //test one
         assertTrue(g.isOpen(testBoard,0,1,"south"));
-        //test board edge; test north
+        //test many
+        assertFalse(g.isOpen(testBoard,9,4,"west"));
+        //test board edge
         assertFalse(g.isOpen(testBoard,2,2,"north"));
-        //test different piece blocking; test southeast
-        assertFalse(g.isOpen(testBoard,3,4,"southeast"));
-        //test corner; test southwest
+        //test corner
         assertFalse(g.isOpen(testBoard,7,2,"southwest"));
-        //test northeast
-        assertFalse(g.isOpen(testBoard,2,7,"northeast"));
-        //test northwest
-        assertTrue(g.isOpen(testBoard,6,7,"northwest"));
+        //test specifying an empty direction
+        assertFalse(g.isOpen(testBoard,7,2,""));
+
+        testBoard = new int[][]{
+                {0, 0, 0, 0, 0},
+                {0, 1, 1, 1, 0},
+                {0, 1, 1, 1, 0},
+                {0, 1, 1, 1, 0},
+                {0, 0, 0, 0, 0},
+        };
+
+        //test open north
+        assertTrue(g.isOpen(testBoard,2,2,"north"));
+        //test open northwest
+        assertTrue(g.isOpen(testBoard,2,2,"northwest"));
+        //test open west
+        assertTrue(g.isOpen(testBoard,2,2,"west"));
+        //test open southwest
+        assertTrue(g.isOpen(testBoard,2,2,"southwest"));
+        //test open south
+        assertTrue(g.isOpen(testBoard,2,2,"south"));
+        //test open southeast
+        assertTrue(g.isOpen(testBoard,2,2,"southeast"));
+        //test open east
+        assertTrue(g.isOpen(testBoard,2,2,"east"));
+        //test open northeast
+        assertTrue(g.isOpen(testBoard,2,2,"northeast"));
+
+        testBoard = new int[][]{
+                {2, 2, 2, 2, 2},
+                {2, 1, 1, 1, 2},
+                {2, 1, 1, 1, 2},
+                {2, 1, 1, 1, 2},
+                {2, 2, 2, 2, 2},
+        };
+
+        //test closed north
+        assertFalse(g.isOpen(testBoard,2,2,"north"));
+        //test closed northwest
+        assertFalse(g.isOpen(testBoard,2,2,"northwest"));
+        //test closed west
+        assertFalse(g.isOpen(testBoard,2,2,"west"));
+        //test closed southwest
+        assertFalse(g.isOpen(testBoard,2,2,"southwest"));
+        //test closed south
+        assertFalse(g.isOpen(testBoard,2,2,"south"));
+        //test closed southeast
+        assertFalse(g.isOpen(testBoard,2,2,"southeast"));
+        //test closed east
+        assertFalse(g.isOpen(testBoard,2,2,"east"));
+        //test closed northeast
+        assertFalse(g.isOpen(testBoard,2,2,"northeast"));
+
     }
 
     @Test
