@@ -204,7 +204,7 @@ public class GameLogicTest {
         assertFalse(g.hasExactConsecutiveTiles(testBoard,0,1,5));
         //49: test many & exact, should return true if a given index is in a group of 5 in a line is equal to 5 in a line needed to win.
         assertTrue(g.hasExactConsecutiveTiles(testBoard,0,0,5));
-        //50: test first, should return true because a piece played at the start of a winning amount in a line should count 
+        //50: test first, should return true because a piece played at the start of a winning amount in a line should count
         assertTrue(g.hasExactConsecutiveTiles(testBoard,9,0,7));
         //51: test middle, should return true because a piece played in the middle of a winning amount in a line should count
         assertTrue(g.hasExactConsecutiveTiles(testBoard,9,3,7));
