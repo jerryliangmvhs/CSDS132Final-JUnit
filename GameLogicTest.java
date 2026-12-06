@@ -9,6 +9,30 @@ public class GameLogicTest {
 
     @Test
     public void testIsValidConfiguration(){
+        //test normal size
+        assertTrue(g.isValidConfiguration(5,19,19));
+        //test oversize rows & columns
+        assertFalse(g.isValidConfiguration(5, 30, 30));
+        //test oversize rows
+        assertFalse(g.isValidConfiguration(5, 30, 10));
+        //test oversize columns
+        assertFalse(g.isValidConfiguration(5, 10, 30));
+        //test undersize rows & columns
+        assertFalse(g.isValidConfiguration(5,3,3));
+        //test undersize rows
+        assertFalse(g.isValidConfiguration(5,3,15));
+        //test undersize columns
+        assertFalse(g.isValidConfiguration(5,15,3));
+        //test zero size
+        assertFalse(g.isValidConfiguration(5,0,0));
+        //test out-of-bounds win requirement for both rows & columns
+        assertFalse(g.isValidConfiguration(15, 10, 10));
+        //test out-of-bounds win requirement for small rows
+        assertFalse(g.isValidConfiguration(15, 10, 20));
+        //test out-of-bounds win requirement for small columns
+        assertFalse(g.isValidConfiguration(15, 20, 10));
+        //test custom win requirement within size of board
+        assertTrue(g.isValidConfiguration(15,20,20));
 
     }
 
