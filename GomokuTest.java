@@ -40,7 +40,7 @@ public class GomokuTest {
     @Test
     public void testSetBoardHeight(){
         g.setBoardHeight(15);
-        assertEquals(15,g.getBoardWidth());
+        assertEquals(15,g.getBoardHeight());
     }
 
     @Test
