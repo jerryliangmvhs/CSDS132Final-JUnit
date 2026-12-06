@@ -44,7 +44,7 @@ public class GomokuTest {
     }
 
     @Test
-    public void testGetInternalPieces(){
+    public void testGetIntegerBoard(){
         int[][] testBoard = new int[][]{
                 {0, 0, 0, 0, 0},
                 {0, 0, 0, 0, 0},
@@ -53,7 +53,7 @@ public class GomokuTest {
                 {0, 0, 0, 0, 0},
         };
 
-        g.setInternalPieces(testBoard);
+        g.setIntegerBoard(testBoard);
         assertEquals(testBoard, g.getIntegerBoard());
     }
 
