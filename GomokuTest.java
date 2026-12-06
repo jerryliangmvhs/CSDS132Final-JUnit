@@ -29,11 +29,11 @@ public class GomokuTest {
     @Test
     public void testSetWinRequirement(){
 
-        //3: Test 0, should return 0
+        //3: Test setting the win requirement variable to 0, should return 0
         g.setWinRequirement(0);
         assertEquals(0,g.getWinRequirement());
 
-        //4: Test 1, should return 1
+        //4: Test setting the win requirement variable to 1, should return 1
         g.setWinRequirement(1);
         assertEquals(1,g.getWinRequirement());
 
@@ -60,7 +60,7 @@ public class GomokuTest {
 
     //Test 8: making and setting the board
     @Test
-    public void testGetIntegerBoard(){
+    public void testSetIntegerBoard(){
         int[][] testBoard = new int[][]{
                 {0, 0, 0, 0, 0},
                 {0, 0, 0, 0, 0},
@@ -81,7 +81,7 @@ public class GomokuTest {
         //9: setting the status of the game to be not ended should return false
         assertFalse(g.getGameEnded());
 
-        //10: setting the status of the game to be ended should return true;
+        //10: setting the status of the game to be ended should return true
         g.setGameEnded(true);
         assertTrue(g.getGameEnded());
     }

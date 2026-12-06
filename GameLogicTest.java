@@ -65,9 +65,9 @@ public class GameLogicTest {
         assertEquals(0,g.numberInLine(testBoard,0,7,"south"));
         //14. test one, should return 1 as that played piece is the only one in a straight line in its direction (south)
         assertEquals(1,g.numberInLine(testBoard,0,8,"south"));
-        //15. test many, should return 5 as there are 5 of the same number in the south direction
+        //15. Test many, given more than 1 of the same number are in a line, it should return that equivalent number in a line. In this case, should return 5 as there are 5 of the same number in the south direction
         assertEquals(5,g.numberInLine(testBoard,0,9,"south"));
-        //16. test corner, should return 3, and also no bounds error, because there are 3 of the same number in the southwest corner direction.
+        //16. test corner, should return the proper number of matching numbers in a line without an out of bounds error.
         assertEquals(3,g.numberInLine(testBoard,7,2,"southwest"));
 
         testBoard = new int[][]{
@@ -120,13 +120,13 @@ public class GameLogicTest {
 
         //25: test zero, should return false as 0 represents empty, not a played piece
         assertFalse(g.isOpen(testBoard,0,0,"south"));
-        //26: test one, should return true as there is no nonzero number blocking that number in the downward direction
+        //26: test one, nothing else blocking that number in the given direction should return true.
         assertTrue(g.isOpen(testBoard,0,1,"south"));
-        //27: test many, should return false as the board edge is blocking the line of same numbers in the left direction
+        //27: test many, should return false as the board edge is blocking the line of same numbers in the left direction, otherwise would return true
         assertFalse(g.isOpen(testBoard,9,4,"west"));
         //28: test board edge, should return false as the board edge is blocking the line of same numbers in the upward direction
         assertFalse(g.isOpen(testBoard,2,2,"north"));
-        //29: test corner, should return false as the corner blocks the line of same numbers from that spot, without an out-of-bounds error occuring.
+        //29: test corner, should return false as the corner blocks the line of same numbers from that spot, without an out-of-bounds error happening.
         assertFalse(g.isOpen(testBoard,7,2,"southwest"));
         //30: test specifying an empty direction, should return false as no direction is specified, without crashing the program
         assertFalse(g.isOpen(testBoard,7,2,""));
@@ -202,9 +202,9 @@ public class GameLogicTest {
         assertFalse(g.hasExactConsecutiveTiles(testBoard,0,2,5));
         //48: test 1, should return false because one in a line is less than 5 in a line
         assertFalse(g.hasExactConsecutiveTiles(testBoard,0,1,5));
-        //49: test many, should return true because exactly 5 in a line is equal to 5 in a line needed to win
+        //49: test many & exact, should return true if a given index is in a group of 5 in a line is equal to 5 in a line needed to win.
         assertTrue(g.hasExactConsecutiveTiles(testBoard,0,0,5));
-        //50: test first, should return true because a piece played at the start of a winning amount in a line should count
+        //50: test first, should return true because a piece played at the start of a winning amount in a line should count 
         assertTrue(g.hasExactConsecutiveTiles(testBoard,9,0,7));
         //51: test middle, should return true because a piece played in the middle of a winning amount in a line should count
         assertTrue(g.hasExactConsecutiveTiles(testBoard,9,3,7));
