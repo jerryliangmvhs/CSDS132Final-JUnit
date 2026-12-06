@@ -348,6 +348,19 @@ public class GameLogicTest {
 
         //test many
         assertTrue(g.hasThreeThree(testBoard,3,3,7));
+
+        testBoard = new int[][] {
+                {0, 0, 0, 0, 0, 0, 0},
+                {0, 0, 0, 1, 0, 0, 0},
+                {0, 0, 0, 1, 0, 0, 0},
+                {0, 1, 1, 1, 1, 1, 0},
+                {0, 0, 0, 1, 0, 0, 0},
+                {0, 0, 0, 1, 0, 0, 0},
+                {0, 0, 0, 0, 0, 0, 0}
+        };
+
+        //test winning intersection
+        assertFalse(g.hasThreeThree(testBoard,3,3,5));
     }
 
 }
