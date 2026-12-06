@@ -256,6 +256,19 @@ public class GameLogicTest {
         assertFalse(g.hasFourFour(testBoard,0,0,1));
         //test many
         assertTrue(g.hasFourFour(testBoard,5,5,7));
+
+        testBoard = new int[][]{
+                {0, 0, 0, 0, 0, 0},
+                {0, 0, 0, 0, 1, 0},
+                {0, 0, 0, 0, 1, 0},
+                {0, 0, 0, 0, 1, 0},
+                {0, 1, 1, 1, 1, 0},
+                {0, 0, 0, 0, 1, 0},
+                {0, 0, 0, 0, 0, 0},
+        };
+
+        //test intersection with 5 in a row
+        assertFalse(g.hasFourFour(testBoard,4,4,5));
     }
 
     @Test
