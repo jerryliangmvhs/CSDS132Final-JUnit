@@ -15,7 +15,7 @@ public class GameLogicTest {
     //a 0 in the board represents an empty space, a 1 in the board represents a black piece, and a 2 in the board represents a white piece.
     private int[][] testBoard;
 
-    //Tests 1-12
+    //Tests 1-12: testing board setup
     @Test
     public void testIsValidConfiguration(){
         //1: test default size of 19 x 19 with 5 in a line needed to win, should be deemed reasonable and return true
@@ -45,7 +45,7 @@ public class GameLogicTest {
 
     }
 
-    //Tests 13-24
+    //Tests 13-24: testing number of matching numbers in a direction
     @Test
     public void testNumberInLine() {
         testBoard = new int[][]{
@@ -102,7 +102,7 @@ public class GameLogicTest {
         assertEquals(3,g.numberInLine(testBoard,4,5,"northeast"));
     }
 
-    //Tests 25-46
+    //Tests 25-46: testing an empty space at the end of a line of matching pieces
     @Test
     public void testIsOpen() {
         testBoard = new int[][]{
@@ -139,21 +139,21 @@ public class GameLogicTest {
                 {0, 0, 0, 0, 0},
         };
 
-        //31. test open north, should return true as there is an empty spot at the end of the line
+        //31: test open north, should return true as there is an empty spot at the end of the line
         assertTrue(g.isOpen(testBoard,2,2,"north"));
-        //32. test open northwest, should return true as there is an empty spot at the end of the line
+        //32: test open northwest, should return true as there is an empty spot at the end of the line
         assertTrue(g.isOpen(testBoard,2,2,"northwest"));
-        //33. test open west, should return true as there is an empty spot at the end of the line
+        //33: test open west, should return true as there is an empty spot at the end of the line
         assertTrue(g.isOpen(testBoard,2,2,"west"));
-        //34. test open southwest, should return true as there is an empty spot at the end of the line
+        //34: test open southwest, should return true as there is an empty spot at the end of the line
         assertTrue(g.isOpen(testBoard,2,2,"southwest"));
-        //35. test open south, should return true as there is an empty spot at the end of the line
+        //35: test open south, should return true as there is an empty spot at the end of the line
         assertTrue(g.isOpen(testBoard,2,2,"south"));
-        //36. test open southeast, should return true as there is an empty spot at the end of the line
+        //36: test open southeast, should return true as there is an empty spot at the end of the line
         assertTrue(g.isOpen(testBoard,2,2,"southeast"));
-        //37. test open east, should return true as there is an empty spot at the end of the line
+        //37: test open east, should return true as there is an empty spot at the end of the line
         assertTrue(g.isOpen(testBoard,2,2,"east"));
-        //38. test open northeast, should return true as there is an empty spot at the end of the line
+        //38: test open northeast, should return true as there is an empty spot at the end of the line
         assertTrue(g.isOpen(testBoard,2,2,"northeast"));
 
         testBoard = new int[][]{
@@ -164,25 +164,26 @@ public class GameLogicTest {
                 {2, 2, 2, 2, 2},
         };
 
-        //39. test closed north, should return false as there is a differing piece at the end of the line
+        //39: test closed north, should return false as there is a differing piece at the end of the line
         assertFalse(g.isOpen(testBoard,2,2,"north"));
-        //40. test closed northwest, should return false as there is a differing piece at the end of the line
+        //40: test closed northwest, should return false as there is a differing piece at the end of the line
         assertFalse(g.isOpen(testBoard,2,2,"northwest"));
-        //41. test closed west, should return false as there is a differing piece at the end of the line
+        //41: test closed west, should return false as there is a differing piece at the end of the line
         assertFalse(g.isOpen(testBoard,2,2,"west"));
-        //42. test closed southwest, should return false as there is a differing piece at the end of the line
+        //42: test closed southwest, should return false as there is a differing piece at the end of the line
         assertFalse(g.isOpen(testBoard,2,2,"southwest"));
-        //43. test closed south, should return false as there is a differing piece at the end of the line
+        //43: test closed south, should return false as there is a differing piece at the end of the line
         assertFalse(g.isOpen(testBoard,2,2,"south"));
-        //44. test closed southeast, should return false as there is a differing piece at the end of the line
+        //44: test closed southeast, should return false as there is a differing piece at the end of the line
         assertFalse(g.isOpen(testBoard,2,2,"southeast"));
-        //45. test closed east, should return false as there is a differing piece at the end of the line
+        //45: test closed east, should return false as there is a differing piece at the end of the line
         assertFalse(g.isOpen(testBoard,2,2,"east"));
-        //46. test closed northeast, should return false as there is a differing piece at the end of the line
+        //46: test closed northeast, should return false as there is a differing piece at the end of the line
         assertFalse(g.isOpen(testBoard,2,2,"northeast"));
 
     }
 
+    //Tests 47-55: testing piece placements that yield a win
     @Test
     public void testExactConsecutiveTiles() {
         testBoard = new int[][]{
@@ -197,21 +198,21 @@ public class GameLogicTest {
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                 {2, 2, 2, 2, 2, 2, 2, 0, 0, 0}
         };
-        //test 0
+        //47: test 0, should return false because an empty spot does not contribute to a winning requirement
         assertFalse(g.hasExactConsecutiveTiles(testBoard,0,2,5));
-        //test 1
+        //48: test 1, should return false because one in a line is less than 5 in a line
         assertFalse(g.hasExactConsecutiveTiles(testBoard,0,1,5));
-        //test many
+        //49: test many, should return true because exactly 5 in a line is equal to 5 in a line needed to win
         assertTrue(g.hasExactConsecutiveTiles(testBoard,0,0,5));
-        //test first
+        //50: test first, should return true because a piece played at the start of a winning amount in a line should count
         assertTrue(g.hasExactConsecutiveTiles(testBoard,9,0,7));
-        //test middle
+        //51: test middle, should return true because a piece played in the middle of a winning amount in a line should count
         assertTrue(g.hasExactConsecutiveTiles(testBoard,9,3,7));
-        //test last
+        //52: test last, should return true because a piece played at the end of a winning amount in a line should count
         assertTrue(g.hasExactConsecutiveTiles(testBoard,9,6,7));
-        //test corner
+        //53: test corner, should return true because a piece played that yields a winning amount in a line at a corner should count.
         assertTrue(g.hasExactConsecutiveTiles(testBoard,2,2,5));
-        //test overline which cancels the win
+        //54: test overline, should return false because this move yields 7 in a row, when 5 in a row is needed to win, and 7 exceeds 5.
         assertFalse(g.hasExactConsecutiveTiles(testBoard,9,1,5));
 
         testBoard = new int[][]{
@@ -227,10 +228,11 @@ public class GameLogicTest {
 
         };
 
-        //test overline and 5 in a row in the same intersection
+        //55: test overline and 5 in a row in the same intersection, should return true because the win is prioritized when both happen in the same move
         assertTrue(g.hasExactConsecutiveTiles(testBoard,4,4,5));
     }
 
+    //Tests 56-63, testing piece placements that yield at least two groups of one less than the amount needed to win.
     @Test
     public void testFourFour() {
         testBoard = new int[][]{
@@ -241,11 +243,11 @@ public class GameLogicTest {
                 {0, 1, 0, 1, 1, 0, 0, 0, 0, 0},
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
         };
-        //test first
+        //56: test first, should return true because two groups of four where the played piece intersect at the start of each group should count.
         assertTrue(g.hasFourFour(testBoard,1,1,5));
-        //test middle
+        //57: test middle, should return true because two groups of four where the played piece intersect at the middle should count
         assertTrue(g.hasFourFour(testBoard,1,3,5));
-        //test last
+        //58: test last, should return true because two groups of four where the played piece intersect at the end of the group should count.
         assertTrue(g.hasFourFour(testBoard,1,4,5));
 
         testBoard = new int[][]{
@@ -257,7 +259,7 @@ public class GameLogicTest {
                 {0, 1, 0, 0, 0, 0},
         };
 
-        //test diagonal
+        //59: test diagonal, a piece played in the intersection that results in two diagonal groups of four should count
         assertTrue(g.hasFourFour(testBoard,3,3,5));
 
         testBoard = new int[][]{
@@ -269,11 +271,11 @@ public class GameLogicTest {
                 {2, 2, 2, 2, 2, 2},
         };
 
-        //test zero
+        //60: test zero, should return false because this requires two groups of -1 pieces in a row, which is not possible.
         assertFalse(g.hasFourFour(testBoard,0,0,0));
-        //test one
+        //61: test one, should return false because this requires two groups of 0 pieces in a row, which is unreasonable
         assertFalse(g.hasFourFour(testBoard,0,0,1));
-        //test many
+        //62: test many, should return true because there are two groups of two less than the amount needed to win, which in this case is two groups of 6.
         assertTrue(g.hasFourFour(testBoard,5,5,7));
 
         testBoard = new int[][]{
@@ -286,10 +288,11 @@ public class GameLogicTest {
                 {0, 0, 0, 0, 0, 0},
         };
 
-        //test intersection with 5 in a row
+        //63: test intersection with 5 in a row, should return true because a piece played that creates a four and a five in a row should not count as a four four
         assertFalse(g.hasFourFour(testBoard,4,4,5));
     }
 
+    //Tests 64-74: testing piece placements that yield at least two open groups of two less than the amount needed to win.
     @Test
     public void testThreeThree() {
         testBoard = new int[][]{
@@ -300,7 +303,7 @@ public class GameLogicTest {
                 {0, 0, 0, 0, 0}
         };
 
-        //test first
+        //64: test first, should return true as a piece played at the intersection of the start of two groups of three should count
         assertTrue(g.hasThreeThree(testBoard,1,1,5));
 
         testBoard = new int[][]{
@@ -311,7 +314,7 @@ public class GameLogicTest {
                 {0, 0, 0, 0, 0}
         };
 
-        //test middle
+        //65: test middle, should return true as a piece played at the intersection of the middle of the group of three should count (T shape)
         assertTrue(g.hasThreeThree(testBoard,2,2,5));
 
         testBoard = new int[][]{
@@ -322,7 +325,7 @@ public class GameLogicTest {
                 {0, 0, 0, 0, 0}
         };
 
-        //test last
+        //66: test last, should return true as the piece played at the intersection of the end of the group of three should count.
         assertTrue(g.hasThreeThree(testBoard,1,3,5));
 
         testBoard = new int[][]{
@@ -333,10 +336,10 @@ public class GameLogicTest {
                 {0, 1, 1, 1, 1}
         };
 
-        //test corner
+        //67: test corner, should return false because the corner is blocking the ends of the groups (three-three requires both groups to be open-ended)
         assertFalse(g.hasThreeThree(testBoard,4,4,5));
 
-        //test one piece blocking end
+        //68: test one piece blocking end, should return false because another piece is blocking one or more of the ends of at least a group of three.
         assertFalse(g.hasThreeThree(testBoard,1,1,5));
 
         testBoard = new int[][]{
@@ -347,7 +350,7 @@ public class GameLogicTest {
                 {0, 1, 0, 0, 0}
         };
 
-        //test every end being blocked
+        //69: test every end being blocked, should return false because both ends of the groups of three are blocked.
         assertFalse(g.hasThreeThree(testBoard,1,1,5));
 
         testBoard = new int[][]{
@@ -358,7 +361,7 @@ public class GameLogicTest {
                 {1, 0, 0, 0, 1}
         };
 
-        //test every end being blocked & diagonal
+        //70: test every end being blocked & diagonal, should return false because both ends of the groups of three are blocked.
         assertFalse(g.hasThreeThree(testBoard,2,2,5));
 
 
@@ -372,13 +375,13 @@ public class GameLogicTest {
                 {0, 0, 0, 0, 0, 0, 0},
         };
 
-        //test zero
+        //71: test zero, should obviously return false because 2 less than the amount to win is -2, and two open groups of -2 is not a thing
         assertFalse(g.hasThreeThree(testBoard,3,1,0));
 
-        //test one
+        //72: test one, should obviously return false because 2 less than the amount to win is -1, and two open groups of -1 is not a thing.
         assertFalse(g.hasThreeThree(testBoard,3,1,1));
 
-        //test many
+        //73: test many, should return true, the played piece creates two open groups of 5, which is 2 less than 7 (amount needed to win)
         assertTrue(g.hasThreeThree(testBoard,3,3,7));
 
         testBoard = new int[][] {
@@ -391,7 +394,7 @@ public class GameLogicTest {
                 {0, 0, 0, 0, 0, 0, 0}
         };
 
-        //test winning intersection
+        //74: test winning intersection, should return false, as this creates 4 groups of 3, but they are closed ended.
         assertFalse(g.hasThreeThree(testBoard,3,3,5));
     }
 
